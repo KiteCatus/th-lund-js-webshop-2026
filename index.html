@@ -1,14 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nexel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
-    
+    <!-- Header -->
+    <header>
+        <h1><i class="fa-brands fa-neos"></i>exel</h1>
+    </header>
+
+    <!-- Navigationbar -->
+    <nav>
+        <a href="#home">Hem</a>
+        <a href="#products">Produkter</a>
+        <a href="#contact-us">Kontakta oss</a>
+        <a href="#about-us">Om oss</a>
+    </nav>
+
+    <!-- Main content -->
+    <main>
+        <!-- Ingress -->
+        <section id="home">
+            <h2>Your next electronic device.</h2>
+            <p>Framtidens teknik, nära till hands. Utforska vårt sortiment av smarta produkter och moderna tillbehör – allt för en enklare och mer uppkopplad vardag.</p>
+        </section>
+
+        <!-- Products -->
+        <section id="products">
+            <h2>Produkter</h2>
+            <!-- Filter by categories -->
+            <div>
+                <label for="filter-category"><i class="fa-solid fa-filter"></i>Kategori</label>
+                <select id="filter-category">
+                    <option value="all">Alla</option>
+                    <option value="smartphones">Mobiler</option>
+                    <option value="laptops">Bärbara datorer</option>
+                    <option value="tablets">Surfplattor</option>
+                    <option value="mobile-accessories">Mobiltillbehör</option>
+                </select>
+            </div>
+
+            <!-- Sort by price -->
+            <div>
+                <label for="sort-price"><i class="fa-solid fa-arrow-down-short-wide"></i>Sortera efter pris</label>
+                <select id="sort-price">
+                    <option value="standard">Standard</option>
+                    <option value="low-high">Pris: Lågt till Högt</option>
+                    <option value="high-low">Pris: Högt till Lågt</option>
+                </select>
+            </div>
+
+            <!-- Sort by letters -->
+            <div>
+                <label for="sort-letters"><i class="fa-solid fa-arrow-down-a-z"></i>Sortera efter bokstäver</label>
+                <select id="sort-letters">
+                    <option value="standard">Standard</option>
+                    <option value="a-z">A - Z</option>
+                    <option value="z-a">Z - A</option>
+                </select>
+            </div>
+
+            <!-- Products appear here -->
+            <p id="status-message"></p>
+            <div id="product-container" class="product-container"></div>
+        </section>
+
+        <!-- Contact us -->
+        <section id="contact-us">
+            <h2>Kontakta oss</h2>
+            <p>Har du frågor eller behöver du hjälp? Vi finns här för att hjälpa dig!</p>
+            <p><i class="fa-solid fa-at"></i>info@nexel.se</p>
+            <p><i class="fa-solid fa-phone"></i>+46 70 XXX XX XX</p>
+            <h3>Kundservice</h3>
+            <p>Måndag - Fredag: 09:00 - 17:00</p>
+            <p>Vi ser fram emot att höra från dig!</p>
+        </section>
+
+        <!-- About us -->
+        <section id="about-us">
+            <h2>Om oss</h2>
+            <p>På Nexel brinner vi för modern teknik och smarta lösningar. Vi vill göra det enkelt för dig att hitta rätt elektronik för din vardag – från smartphones och laptops till surfplattor och tillbehör.</p>
+            <p>Vårt mål är att erbjuda en smidig shoppingupplevelse där kvalitet, innovation och stil står i fokus.</p>
+        </section>
+    </main>
+
+    <!-- Shopping cart as an aside element -->
+    <aside>
+        <h2>Varukorg</h2>
+        <ul id="cart-list"></ul>
+        <p>Totalt: <span id="cart-total">0</span> SEK</p>
+        <button id="order-btn">Beställ</button>
+    </aside>
+
+    <!-- Footer -->
+    <footer>
+        <p><i class="fa-regular fa-copyright"></i>Nexel - Your next electronic device.</p>
+    </footer>
 
     <!-- Script -->
-     <script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

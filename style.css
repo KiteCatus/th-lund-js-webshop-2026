@@ -1,0 +1,48 @@
+/* All elements */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+    "header"
+    "nav"
+    "aside"
+    "main"
+    "footer";
+}
+
+header {
+    grid-area: header;
+}
+
+nav {
+    grid-area: nav;
+}
+
+aside {
+    grid-area: aside;
+}
+
+main {
+    grid-area: main;
+}
+
+footer {
+    grid-area: footer;
+}
+
+/* Large screen */
+@media (min-width: 650px) {
+    body {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: 
+        "header nav"
+        "main aside"
+        "footer footer";
+    }
+}

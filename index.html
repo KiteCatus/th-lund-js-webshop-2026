@@ -11,25 +11,24 @@
     <!-- Header -->
     <header>
         <h1><i class="fa-brands fa-neos"></i>exel</h1>
+        <!-- Navigationbar -->
+        <nav>
+            <a href="#home">Hem</a>
+            <a href="#products">Produkter</a>
+            <a href="#contact-us">Kontakta oss</a>
+            <a href="#about-us">Om oss</a>
+
+            <!-- Hamburger menu button -->
+            <button id="hamMenu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Shopping cart button -->
+            <button id="shopCart">
+                <i class="fa-solid fa-shopping-cart"></i>
+            </button>
+        </nav>
     </header>
-
-    <!-- Navigationbar -->
-    <nav>
-        <a href="#home">Hem</a>
-        <a href="#products">Produkter</a>
-        <a href="#contact-us">Kontakta oss</a>
-        <a href="#about-us">Om oss</a>
-
-        <!-- Hamburger menu button -->
-        <button id="hamMenu">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <!-- Shopping cart button -->
-        <button id="shopCart">
-            <i class="fa-solid fa-shopping-cart"></i>
-        </button>
-    </nav>
 
     <!-- Main content -->
     <main>
@@ -43,35 +42,37 @@
         <section class="products" id="products">
             <h2>Produkter</h2>
             <!-- Filter by categories -->
-            <div class="category">
-                <label for="filter-category"><i class="fa-solid fa-filter"></i> Kategori</label>
-                <select id="filter-category">
-                    <option value="all">Alla</option>
-                    <option value="smartphones">Mobiler</option>
-                    <option value="laptops">Bärbara datorer</option>
-                    <option value="tablets">Surfplattor</option>
-                    <option value="mobile-accessories">Mobiltillbehör</option>
-                </select>
-            </div>
+            <div class="controls">
+                <div class="category">
+                    <label for="filter-category"><i class="fa-solid fa-filter"></i> Kategori</label>
+                    <select id="filter-category">
+                        <option value="all">Alla</option>
+                        <option value="smartphones">Mobiler</option>
+                        <option value="laptops">Bärbara datorer</option>
+                        <option value="tablets">Surfplattor</option>
+                        <option value="mobile-accessories">Mobiltillbehör</option>
+                    </select>
+                </div>
 
-            <!-- Sort by price -->
-            <div class="price">
-                <label for="sort-price"><i class="fa-solid fa-arrow-down-short-wide"></i> Sortera efter pris</label>
-                <select id="sort-price">
-                    <option value="standard">Standard</option>
-                    <option value="low-high">Pris: Lågt till Högt</option>
-                    <option value="high-low">Pris: Högt till Lågt</option>
-                </select>
-            </div>
+                <!-- Sort by price -->
+                <div class="price">
+                    <label for="sort-price"><i class="fa-solid fa-arrow-down-short-wide"></i> Sortera efter pris</label>
+                    <select id="sort-price">
+                        <option value="standard">Standard</option>
+                        <option value="low-high">Pris: Lågt till Högt</option>
+                        <option value="high-low">Pris: Högt till Lågt</option>
+                    </select>
+                </div>
 
-            <!-- Sort by letters -->
-            <div class="letters">
-                <label for="sort-letters"><i class="fa-solid fa-arrow-down-a-z"></i> Sortera efter bokstäver</label>
-                <select id="sort-letters">
-                    <option value="standard">Standard</option>
-                    <option value="a-z">A - Z</option>
-                    <option value="z-a">Z - A</option>
-                </select>
+                <!-- Sort by letters -->
+                <div class="letters">
+                    <label for="sort-letters"><i class="fa-solid fa-arrow-down-a-z"></i> Sortera efter bokstäver</label>
+                    <select id="sort-letters">
+                        <option value="standard">Standard</option>
+                        <option value="a-z">A - Ö</option>
+                        <option value="z-a">Ö - A</option>
+                    </select>
+                </div>
             </div>
 
             <!-- Products appear here -->

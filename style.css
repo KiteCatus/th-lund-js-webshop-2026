@@ -1,38 +1,49 @@
+/* Color: 
+    Beige: #f0e4da
+    Rose: #efa3a0
+    Brown: #493129
+    Light beige: #f2e9e3
+*/
+
 /* All elements */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     scroll-behavior: smooth;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
 }
 
 body {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     grid-template-areas: 
-    "header nav"
-    "aside aside"
-    "main main"
-    "footer footer";
+    "header"
+    "aside"
+    "main"
+    "footer";
     background-color: #f0e4da;
 }
 
 header {
     grid-area: header;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    color: #efa3a0;
-    text-shadow: 1px 1px #493129;
-    font-size: 1.5rem;
+    color: black;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f0e4da;
+    border-bottom: 2px solid #efa3a0;
 }
 
 nav {
-    grid-area: nav;
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 8px;
-    position: sticky;
-    top: 0;
 }
 
 header, nav {
@@ -49,7 +60,7 @@ main {
     display: flex;
     flex-direction: column;
     padding: 8px;
-    gap: 8px;
+    gap: 16px;
 }
 
 section {
@@ -58,8 +69,7 @@ section {
 }
 
 .home {
-    border-top: 2px solid #cda2af;
-    border-bottom: 2px solid #cda2af;
+    border-bottom: 2px solid #efa3a0;
     padding: 8px 0px;
     flex: 1;
 }
@@ -68,15 +78,14 @@ section {
     padding: 8px 0px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 8px;
+    gap: 16px;
     flex: 1;
 }
 
 .contact-us {
-    border-top: 2px solid #cda2af;
-    border-bottom: 2px solid #cda2af;
-    padding: 8px 0px;
+    border-top: 2px solid #efa3a0;
+    border-bottom: 2px solid #efa3a0;
+    padding: 16px 0px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -89,19 +98,25 @@ section {
 
 footer {
     grid-area: footer;
-    padding: 8px 0px;
+    padding: 16px 0px;
     color: white;
     display: flex;
     justify-content: center;
     background-color: #493129;
 }
 
-.category, .price, .letters {
+/* Filter and sort */
+.controls {
     display: flex;
-    gap: 8px;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 16px
+}
+
+.controls div {
+    flex: 1 1 200px;
+    display: flex;
     flex-direction: column;
-    max-width: 16vw;
+    gap: 4px;
 }
 
 /* Navigationbar */
@@ -114,41 +129,43 @@ nav a {
 }
 
 /* Buttons */
-aside button, nav button {
+aside button, nav button, nav a, select {
     background-color: #efa3a0;
-    color: white;
+    color: black;
+    font: inherit;
     padding: 8px 16px;
     border-radius: 8px;
     border: 1px solid #493129;
     box-shadow: 3px 3px #493129;
+    cursor: pointer;
 }
 
-aside button:hover, nav button:hover, nav a:hover {
+aside button:hover, nav button:hover, nav a:hover, select:hover {
     background-color: #f0e4da;
-    color: #efa3a0;
-}
-
-select {
-    background-color: #efa3a0;
-    color: white;
-    border-radius: 8px;
-    border: 1px solid #493129;
-    box-shadow: 3px 3px #493129;
-    padding-left: 8px;
 }
 
 /* Texts */
 h2, h3 {
-    color:#efa3a0;
-    text-shadow: 1px 1px #493129;
+    text-shadow: 2px 2px 2px #efa3a0;
+    margin-bottom: 8px;
+}
+
+h2 {
+    border-left: 6px solid #efa3a0;
+    padding-left: 8px;
+}
+
+header h1 {
+    text-shadow: 2px 2px #efa3a0;
+    font-size: 2rem;
 }
 
 /* Large screen */
-@media (min-width: 650px) {
+@media (min-width: 800px) {
     body {
-        grid-template-columns: 3fr 1fr;
+        grid-template-columns: 2fr 1fr;
         grid-template-areas: 
-        "header nav"
+        "header header"
         "main aside"
         "footer footer";
     }
@@ -156,22 +173,21 @@ h2, h3 {
     nav a {
         display: flex;
         text-decoration: none;
-        background-color: #efa3a0;
-        color: white;
-        padding: 0px 8px;
-        border-radius: 8px;
-        border: 1px solid #493129;
-        box-shadow: 3px 3px #493129;
         align-items: center;
+        white-space: nowrap;
     }
 
     aside {
         display: flex;
         flex-direction: column;
-        border: 5px solid #cda2af;
+        gap: 8px;
+        align-self: start;
+        position: sticky;
+        top: 90px;
+        border: 5px solid #efa3a0;
         border-radius: 8px;
-        padding: 8px 8px;
-        margin: 8px 8px;
+        padding: 16px;
+        margin: 16px;
         box-shadow: 3px 3px #493129;
         background-color:#f2e9e3;
     }

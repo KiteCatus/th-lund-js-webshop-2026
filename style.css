@@ -59,13 +59,8 @@ main {
     grid-area: main;
     display: flex;
     flex-direction: column;
-    padding: 8px;
+    padding: 16px;
     gap: 16px;
-}
-
-section {
-    display: flex;
-    flex-wrap: wrap;
 }
 
 .home {
@@ -75,25 +70,17 @@ section {
 }
 
 .products {
-    padding: 8px 0px;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    flex: 1;
 }
 
 .contact-us {
     border-top: 2px solid #efa3a0;
     border-bottom: 2px solid #efa3a0;
     padding: 16px 0px;
-    flex: 1;
     display: flex;
     flex-direction: column;
-}
-
-.about-us {
-    padding: 8px 0px;
-    flex: 1;
 }
 
 footer {
@@ -119,6 +106,29 @@ footer {
     gap: 4px;
 }
 
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 8px;
+    border: 1px solid #493129;
+    box-shadow: 3px 3px #493129;
+    background-color: #f2e9e3;
+    padding: 8px;
+}
+
+img {
+    height: 180px;
+    width: 100%;
+    object-fit: contain;
+}
+
 /* Navigationbar */
 nav a {
     display: none;
@@ -129,7 +139,7 @@ nav a {
 }
 
 /* Buttons */
-aside button, nav button, nav a, select {
+aside button, nav button, nav a, select, .add-btn {
     background-color: #efa3a0;
     color: black;
     font: inherit;
@@ -140,7 +150,7 @@ aside button, nav button, nav a, select {
     cursor: pointer;
 }
 
-aside button:hover, nav button:hover, nav a:hover, select:hover {
+aside button:hover, nav button:hover, nav a:hover, select:hover, .add-btn:hover {
     background-color: #f0e4da;
 }
 
@@ -158,6 +168,14 @@ h2 {
 header h1 {
     text-shadow: 2px 2px #efa3a0;
     font-size: 2rem;
+}
+
+.product-price {
+    font-weight: bold;
+}
+
+.product-category {
+    font-weight: lighter;
 }
 
 /* Large screen */

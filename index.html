@@ -34,17 +34,17 @@
     <!-- Main content -->
     <main>
         <!-- Ingress -->
-        <section id="home">
+        <section class="home" id="home">
             <h2>Your next electronic device.</h2>
             <p>Framtidens teknik, nära till hands. Utforska vårt sortiment av smarta produkter och moderna tillbehör – allt för en enklare och mer uppkopplad vardag.</p>
         </section>
 
         <!-- Products -->
-        <section id="products">
+        <section class="products" id="products">
             <h2>Produkter</h2>
             <!-- Filter by categories -->
-            <div>
-                <label for="filter-category"><i class="fa-solid fa-filter"></i>Kategori</label>
+            <div class="category">
+                <label for="filter-category"><i class="fa-solid fa-filter"></i> Kategori</label>
                 <select id="filter-category">
                     <option value="all">Alla</option>
                     <option value="smartphones">Mobiler</option>
@@ -55,8 +55,8 @@
             </div>
 
             <!-- Sort by price -->
-            <div>
-                <label for="sort-price"><i class="fa-solid fa-arrow-down-short-wide"></i>Sortera efter pris</label>
+            <div class="price">
+                <label for="sort-price"><i class="fa-solid fa-arrow-down-short-wide"></i> Sortera efter pris</label>
                 <select id="sort-price">
                     <option value="standard">Standard</option>
                     <option value="low-high">Pris: Lågt till Högt</option>
@@ -65,8 +65,8 @@
             </div>
 
             <!-- Sort by letters -->
-            <div>
-                <label for="sort-letters"><i class="fa-solid fa-arrow-down-a-z"></i>Sortera efter bokstäver</label>
+            <div class="letters">
+                <label for="sort-letters"><i class="fa-solid fa-arrow-down-a-z"></i> Sortera efter bokstäver</label>
                 <select id="sort-letters">
                     <option value="standard">Standard</option>
                     <option value="a-z">A - Z</option>
@@ -75,23 +75,23 @@
             </div>
 
             <!-- Products appear here -->
-            <p id="status-message"></p>
+            <p id="status-message">Ingen produkter.</p>
             <div id="product-container" class="product-container"></div>
         </section>
 
         <!-- Contact us -->
-        <section id="contact-us">
+        <section class="contact-us" id="contact-us">
             <h2>Kontakta oss</h2>
             <p>Har du frågor eller behöver du hjälp? Vi finns här för att hjälpa dig!</p>
-            <p><i class="fa-solid fa-at"></i>info@nexel.se</p>
-            <p><i class="fa-solid fa-phone"></i>+46 70 XXX XX XX</p>
+            <p><i class="fa-solid fa-at"></i> info@nexel.se</p>
+            <p><i class="fa-solid fa-phone"></i> +46 70 XXX XX XX</p>
             <h3>Kundservice</h3>
             <p>Måndag - Fredag: 09:00 - 17:00</p>
             <p>Vi ser fram emot att höra från dig!</p>
         </section>
 
         <!-- About us -->
-        <section id="about-us">
+        <section class="about-us" id="about-us">
             <h2>Om oss</h2>
             <p>På Nexel brinner vi för modern teknik och smarta lösningar. Vi vill göra det enkelt för dig att hitta rätt elektronik för din vardag – från smartphones och laptops till surfplattor och tillbehör.</p>
             <p>Vårt mål är att erbjuda en smidig shoppingupplevelse där kvalitet, innovation och stil står i fokus.</p>
@@ -108,7 +108,7 @@
 
     <!-- Footer -->
     <footer>
-        <p><i class="fa-regular fa-copyright"></i>Nexel - Your next electronic device.</p>
+        <p><i class="fa-regular fa-copyright"></i> Nexel - Your next electronic device.</p>
     </footer>
 
     <!-- Script -->

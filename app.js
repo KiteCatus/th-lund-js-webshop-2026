@@ -4,16 +4,45 @@ const statusMessage = document.getElementById("statusMessage");
 const productList = document.getElementById("productContainer");
 
 // Fetch products
-const products = async (category) => {
+const products = async () => {
     try {
-        const res = await fetch(`https://dummyjson.com/products/category/${category}`);
+        // Smartphones
+        const resPhone = await fetch("https://dummyjson.com/products/category/smartphones");
 
-        if(!res.ok){
+        if(!resPhone.ok){
             throw new Error(`HTTP error: ${res.status}`);
         }
 
-        const data = await res.json();
-        productsData = data.products;
+        const dataPhone = await resPhone.json();
+
+        // Tablets
+        const resTablet = await fetch("https://dummyjson.com/products/category/tablets");
+
+        if(!resTablet.ok){
+            throw new Error(`HTTP error: ${res.status}`);
+        }
+
+        const dataTablet = await resTablet.json();
+
+        // Laptops
+        const resLaptop = await fetch("https://dummyjson.com/products/category/laptops");
+
+        if(!resLaptop.ok){
+            throw new Error(`HTTP error: ${res.status}`);
+        }
+
+        const dataLaptop = await resLaptop.json();
+
+        // Mobile accessories
+        const resAccessories = await fetch("https://dummyjson.com/products/category/mobile-accessories");
+
+        if(!resAccessories.ok){
+            throw new Error(`HTTP error: ${res.status}`);
+        }
+
+        const dataAccessories = await resAccessories.json();
+
+        productsData = [...dataPhone.products, ...dataTablet.products, ...dataLaptop.products, ...dataAccessories.products];
         statusMessage.textContent = "";
         renderProducts(productsData);
     } catch (error) {
@@ -53,7 +82,4 @@ const renderProducts = (list) => {
     productList.innerHTML = html;
 }
 
-products("laptops");
-/* products("mobile-accessories")
-products("smartphones")
-products("tablets") */
+products();

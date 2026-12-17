@@ -2,6 +2,9 @@ let productsData = [];
 
 const statusMessage = document.getElementById("statusMessage");
 const productList = document.getElementById("productContainer");
+const categorySelect = document.getElementById("filter-category");
+const priceSelect = document.getElementById("sort-price");
+const lettersSelect = document.getElementById("sort-letters");
 
 // Fetch products
 const products = async () => {
@@ -10,7 +13,7 @@ const products = async () => {
         const resPhone = await fetch("https://dummyjson.com/products/category/smartphones");
 
         if(!resPhone.ok){
-            throw new Error(`HTTP error: ${res.status}`);
+            throw new Error(`HTTP error: ${resPhone.status}`);
         }
 
         const dataPhone = await resPhone.json();
@@ -19,7 +22,7 @@ const products = async () => {
         const resTablet = await fetch("https://dummyjson.com/products/category/tablets");
 
         if(!resTablet.ok){
-            throw new Error(`HTTP error: ${res.status}`);
+            throw new Error(`HTTP error: ${resTablet.status}`);
         }
 
         const dataTablet = await resTablet.json();
@@ -28,7 +31,7 @@ const products = async () => {
         const resLaptop = await fetch("https://dummyjson.com/products/category/laptops");
 
         if(!resLaptop.ok){
-            throw new Error(`HTTP error: ${res.status}`);
+            throw new Error(`HTTP error: ${resLaptop.status}`);
         }
 
         const dataLaptop = await resLaptop.json();
@@ -37,7 +40,7 @@ const products = async () => {
         const resAccessories = await fetch("https://dummyjson.com/products/category/mobile-accessories");
 
         if(!resAccessories.ok){
-            throw new Error(`HTTP error: ${res.status}`);
+            throw new Error(`HTTP error: ${resAccessories.status}`);
         }
 
         const dataAccessories = await resAccessories.json();
@@ -54,9 +57,8 @@ const products = async () => {
 
 // Render products
 const renderProducts = (list) => {
-    productList.innerHTML = "";
     if (list.length === 0) {
-        productList.textContent = "Ingen produkter hittades.";
+        productList.textContent = "Inga produkter hittades.";
         return;
     }
 
@@ -81,5 +83,44 @@ const renderProducts = (list) => {
 
     productList.innerHTML = html;
 }
+
+// Filter and sort by categories, price and letters
+const updateList = () => {
+    let result = [...productsData];
+
+    // Filter by categories
+    result = result.filter((product) =>
+        categorySelect.value === product.category || categorySelect.value === "all"
+    );
+
+    // Sort by price
+    if (priceSelect.value === "low-high") {
+        result.sort((a, b) => a.price - b.price);
+    } else if (priceSelect.value === "high-low") {
+        result.sort((a, b) => b.price - a.price);
+    }
+
+    // Sort by letters
+    if (lettersSelect.value === "a-z") {
+        result.sort((a, b) => a.title.localeCompare(b.title, "sv"));
+    } else if (lettersSelect.value === "z-a") {
+        result.sort((a, b) => b.title.localeCompare(a.title, "sv"));
+    }
+
+    renderProducts(result);
+}
+
+// Call funktions
+categorySelect.addEventListener("change", updateList);
+
+priceSelect.addEventListener("change", () => {
+    lettersSelect.value = "standard";
+    updateList();
+});
+
+lettersSelect.addEventListener("change", () => {
+    priceSelect.value = "standard";
+    updateList();
+});
 
 products();

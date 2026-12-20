@@ -2,9 +2,16 @@ let productsData = [];
 
 const statusMessage = document.getElementById("statusMessage");
 const productList = document.getElementById("productContainer");
+
 const categorySelect = document.getElementById("filter-category");
 const priceSelect = document.getElementById("sort-price");
 const lettersSelect = document.getElementById("sort-letters");
+
+const hamMenu = document.getElementById("hamMenu");
+const navLinks = document.getElementById("navLinks");
+const shopCart = document.getElementById("shopCart");
+const cart = document.getElementById("cart");
+const cartClose = document.getElementById("cartClose");
 
 // Fetch products
 const products = async () => {
@@ -121,6 +128,26 @@ priceSelect.addEventListener("change", () => {
 lettersSelect.addEventListener("change", () => {
     priceSelect.value = "standard";
     updateList();
+});
+
+// Hamburger menu
+hamMenu.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+})
+
+// Close the menu 
+navLinks.addEventListener("click", () => {
+   navLinks.classList.remove("open");
+})
+
+// Shopping cart - Mobile
+shopCart.addEventListener("click", () => {
+    cart.classList.add("open");
+});
+
+// Close shopping cart
+cartClose.addEventListener("click", () => {
+    cart.classList.remove("open");
 });
 
 products();

@@ -1,8 +1,9 @@
 /* Color: 
-    Beige: #f0e4da
-    Rose: #efa3a0
+    Beige: #EEE9DA
+    Pink: #FF0037
     Brown: #493129
-    Light beige: #f2e9e3
+    Light beige: #F8F2E4
+    Dark beige: #E2DBC7
 */
 
 /* All elements */
@@ -11,7 +12,7 @@
     margin: 0;
     padding: 0;
     scroll-behavior: smooth;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: Garamond, Georgia, serif;
     line-height: 1.6;
 }
 
@@ -23,7 +24,7 @@ body {
     "aside"
     "main"
     "footer";
-    background-color: #f0e4da;
+    background-color: #EEE9DA;
 }
 
 header {
@@ -35,8 +36,8 @@ header {
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: #f0e4da;
-    border-bottom: 2px solid #efa3a0;
+    background-color: #EEE9DA;
+    border-bottom: 2px solid #E2DBC7;
 }
 
 nav {
@@ -64,7 +65,7 @@ main {
 }
 
 .home {
-    border-bottom: 2px solid #efa3a0;
+    border-bottom: 2px solid #E2DBC7;
     padding: 8px 0px;
     flex: 1;
 }
@@ -76,8 +77,8 @@ main {
 }
 
 .contact-us {
-    border-top: 2px solid #efa3a0;
-    border-bottom: 2px solid #efa3a0;
+    border-top: 2px solid #E2DBC7;
+    border-bottom: 2px solid #E2DBC7;
     padding: 16px 0px;
     display: flex;
     flex-direction: column;
@@ -119,7 +120,7 @@ footer {
     border-radius: 8px;
     border: 1px solid #493129;
     box-shadow: 3px 3px #493129;
-    background-color: #f2e9e3;
+    background-color: #F8F2E4;
     padding: 8px;
 }
 
@@ -140,8 +141,8 @@ nav a {
 
 /* Buttons */
 aside button, nav button, nav a, select, .add-btn {
-    background-color: #efa3a0;
-    color: black;
+    background-color: #FF0037;
+    color: white;
     font: inherit;
     padding: 8px 16px;
     border-radius: 8px;
@@ -151,23 +152,39 @@ aside button, nav button, nav a, select, .add-btn {
 }
 
 aside button:hover, nav button:hover, nav a:hover, select:hover, .add-btn:hover {
-    background-color: #f0e4da;
+    background-color: #F8F2E4;
+    color: black;
 }
 
 /* Texts */
 h2, h3 {
-    text-shadow: 2px 2px 2px #efa3a0;
+    color: #493129;
+    text-shadow: 
+    2px 2px 0 #E2DBC7;
     margin-bottom: 8px;
+    font-size: 1.8rem;
+}
+
+.product-card h3 {
+    font-size: 1.3rem;
 }
 
 h2 {
-    border-left: 6px solid #efa3a0;
+    border-left: 6px solid #FF0037;
     padding-left: 8px;
 }
 
+p {
+    font-size: 1.2rem;
+}
+
 header h1 {
-    text-shadow: 2px 2px #efa3a0;
-    font-size: 2rem;
+    /* text-shadow: 2px 2px #efa3a0; */
+    color: #FF0037;
+    text-shadow: 
+    2px 2px 0 #493129,
+    4px 4px 0 #E2DBC7;
+    font-size: 3rem;
 }
 
 .product-price {
@@ -201,13 +218,13 @@ header h1 {
         gap: 8px;
         align-self: start;
         position: sticky;
-        top: 90px;
-        border: 5px solid #efa3a0;
+        top: 110px;
+        border: 1px solid #493129;
         border-radius: 8px;
         padding: 16px;
         margin: 16px;
         box-shadow: 3px 3px #493129;
-        background-color:#f2e9e3;
+        background-color:#F8F2E4;
     }
 
     nav button {

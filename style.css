@@ -137,7 +137,7 @@ footer {
     gap: 16px;
 }
 
-.product-card {
+.product-card, .cart-item {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -146,6 +146,12 @@ footer {
     box-shadow: 3px 3px #493129;
     background-color: #F8F2E4;
     padding: 8px;
+}
+
+.cart-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
 }
 
 img {
@@ -205,7 +211,7 @@ h2, h3 {
     font-size: 1.8rem;
 }
 
-.product-card h3 {
+.product-card h3, .cart-item h3 {
     font-size: 1.3rem;
 }
 
@@ -216,6 +222,14 @@ h2 {
 
 p {
     font-size: 1.2rem;
+}
+
+.cart-item p {
+    font-size: 1rem;
+}
+
+.cart-item-total {
+    font-weight: bold;
 }
 
 header h1 {

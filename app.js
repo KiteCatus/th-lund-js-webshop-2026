@@ -1,4 +1,5 @@
 let productsData = [];
+let cartItems = [];
 
 const statusMessage = document.getElementById("statusMessage");
 const productList = document.getElementById("productContainer");
@@ -14,6 +15,7 @@ const cart = document.getElementById("cart");
 const cartClose = document.getElementById("cartClose");
 
 const cartList = document.getElementById("cart-list");
+const cartTotal = document.getElementById("cart-total");
 
 // Fetch products
 const products = async () => {
@@ -71,10 +73,8 @@ const renderProducts = (list) => {
         return;
     }
 
-    let html = "";
-    
-    list.forEach((product) => {
-        html += `
+    productList.innerHTML = list
+        .map((product) => `
             <div class="product-card">
                 <div>
                     <img src="${product.thumbnail}" alt="${product.title}">
@@ -87,10 +87,8 @@ const renderProducts = (list) => {
                     <button class="add-btn" data-id="${product.id}">Lägg i varukorg</button>
                 </div>
             </div>
-        `
-    });
-
-    productList.innerHTML = html;
+        `)
+        .join("");
 }
 
 // Filter and sort by categories, price and letters
@@ -135,12 +133,12 @@ lettersSelect.addEventListener("change", () => {
 // Hamburger menu
 hamMenu.addEventListener("click", () => {
     navLinks.classList.toggle("open");
-})
+});
 
 // Close the menu 
 navLinks.addEventListener("click", () => {
    navLinks.classList.remove("open");
-})
+});
 
 // Shopping cart - Mobile
 shopCart.addEventListener("click", () => {
@@ -152,7 +150,68 @@ cartClose.addEventListener("click", () => {
     cart.classList.remove("open");
 });
 
-// Add products to the shopping cart
+// Event listener for adding products to the shopping cart
+productList.addEventListener("click", (event) => {
+    const button = event.target.closest(".add-btn");
+    if (!button) return;
 
+    const productId = Number(button.dataset.id);
+    const product = productsData.find((p) => p.id === productId);
+
+    addToCart(product);
+});
+
+// Add product to the shopping cart
+const addToCart = (product) => {
+    const existingItem = cartItems.find((item) => item.id === product.id);
+    if (existingItem) {
+        if (existingItem.quantity >= product.stock) {
+            alert("Produkten är slutsåld!");
+            return;
+        }
+    
+        existingItem.quantity++;
+    } else {
+        cartItems.push({
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            stock: product.stock,
+            thumbnail: product.thumbnail,
+            quantity: 1,
+        })
+    }
+
+    renderCart();
+}
+
+// Render shopping cart
+const renderCart = () => {
+    if (cartItems.length === 0) {
+        cartList.innerHTML = "<li>Varukorgen är tom.</li>";
+        cartTotal.textContent = "0";
+        return;
+    }
+
+    cartList.innerHTML = cartItems
+    .map((item) => `
+        <li class="cart-item">
+            <div>
+                <h3>${item.title}</h3>
+                <p>${item.quantity} st × ${item.price}.-</p>
+                <p class="cart-item-total">${(item.price * item.quantity).toFixed(2)}.-</p>
+            </div>
+            <div>
+                <button data-action="decrease" data-id="${item.id}">−</button>
+                <button data-action="increase" data-id="${item.id}">+</button>
+                <button data-action="remove" data-id="${item.id}">Ta bort</button>
+            </div>
+        </li>
+    `)
+    .join("");
+
+    const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    cartTotal.textContent = total.toFixed(2);
+};
 
 products();

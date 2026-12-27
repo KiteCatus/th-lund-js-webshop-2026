@@ -13,6 +13,8 @@ const shopCart = document.getElementById("shopCart");
 const cart = document.getElementById("cart");
 const cartClose = document.getElementById("cartClose");
 
+const cartList = document.getElementById("cart-list");
+
 // Fetch products
 const products = async () => {
     try {
@@ -149,5 +151,8 @@ shopCart.addEventListener("click", () => {
 cartClose.addEventListener("click", () => {
     cart.classList.remove("open");
 });
+
+// Add products to the shopping cart
+
 
 products();

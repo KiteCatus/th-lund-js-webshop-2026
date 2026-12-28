@@ -17,6 +17,8 @@ const cartClose = document.getElementById("cartClose");
 const cartList = document.getElementById("cart-list");
 const cartTotal = document.getElementById("cart-total");
 
+
+
 // Fetch products
 const products = async () => {
     try {
@@ -150,7 +152,7 @@ cartClose.addEventListener("click", () => {
     cart.classList.remove("open");
 });
 
-// Event listener for adding products to the shopping cart
+// Button for the shopping cart
 productList.addEventListener("click", (event) => {
     const button = event.target.closest(".add-btn");
     if (!button) return;
@@ -188,30 +190,58 @@ const addToCart = (product) => {
 // Render shopping cart
 const renderCart = () => {
     if (cartItems.length === 0) {
-        cartList.innerHTML = "<li>Varukorgen är tom.</li>";
+        cartList.innerHTML = `<li class="empty-cart">Varukorgen är tom.</li>`;
         cartTotal.textContent = "0";
         return;
     }
 
     cartList.innerHTML = cartItems
-    .map((item) => `
+    .map((product) => `
         <li class="cart-item">
             <div>
-                <h3>${item.title}</h3>
-                <p>${item.quantity} st × ${item.price}.-</p>
-                <p class="cart-item-total">${(item.price * item.quantity).toFixed(2)}.-</p>
+                <h3>${product.title}</h3>
+                <p>${product.quantity} st × ${product.price}.-</p>
+                <p class="cart-item-total">${(product.price * product.quantity).toFixed(2)}.-</p>
             </div>
             <div>
-                <button data-action="decrease" data-id="${item.id}">−</button>
-                <button data-action="increase" data-id="${item.id}">+</button>
-                <button data-action="remove" data-id="${item.id}">Ta bort</button>
+                <button data-action="decrease" data-id="${product.id}">−</button>
+                <button data-action="increase" data-id="${product.id}">+</button>
+                <button data-action="remove" data-id="${product.id}">Ta bort</button>
             </div>
         </li>
     `)
     .join("");
 
-    const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const total = cartItems.reduce((sum, product) => sum + product.price * product.quantity, 0);
     cartTotal.textContent = total.toFixed(2);
 };
+
+// Increase, decrease or remove product from the shopping cart
+cartList.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+
+    const productId = Number(button.dataset.id);
+    const product = cartItems.find((p) => p.id === productId);
+
+    if (button.dataset.action === "increase" && product.quantity < product.stock) {
+        product.quantity++;
+    }
+
+    if (button.dataset.action === "decrease" && product.quantity > 1) {
+        product.quantity--;
+    }
+
+    if (button.dataset.action === "remove") {
+        product.quantity = 0;
+    }
+
+    cartItems = cartItems.filter((item) => item.quantity > 0);
+
+    renderCart();
+});
+
+// Order button
+
 
 products();

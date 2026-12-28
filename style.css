@@ -241,6 +241,11 @@ header h1 {
     font-size: 3rem;
 }
 
+.empty-cart {
+    list-style: none;
+    font-style: italic;
+}
+
 .product-price {
     font-weight: bold;
 }

@@ -154,6 +154,12 @@ footer {
     gap: 8px;
 }
 
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 img {
     height: 180px;
     width: 100%;

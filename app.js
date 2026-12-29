@@ -17,7 +17,7 @@ const cartClose = document.getElementById("cartClose");
 const cartList = document.getElementById("cart-list");
 const cartTotal = document.getElementById("cart-total");
 
-
+const orderButton = document.getElementById("order-btn");
 
 // Fetch products
 const products = async () => {
@@ -242,6 +242,16 @@ cartList.addEventListener("click", (event) => {
 });
 
 // Order button
+orderButton.addEventListener("click", () => {
+    if (cartItems.length === 0) {
+        alert("Varukorgen är tom!");
+        return;
+    }
 
+    alert("Tack för din beställning!");
+    cartItems = [];
+    renderCart();
+});
 
+renderCart();
 products();
